@@ -5,7 +5,9 @@ import { ReportsModule } from './reports/reports.module';
 import { ConfigModule } from '@nestjs/config';
 
 @Module({
-  imports: [ConfigModule.forRoot(), ReportsModule],
+  imports: [ConfigModule.forRoot({
+    isGlobal: true
+  }), ReportsModule],
   controllers: [AppController],
   providers: [AppService],
 })
