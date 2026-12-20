@@ -11,12 +11,12 @@ export class ReportController {
     constructor(private readonly reportsService: ReportsService) {}
 
     @Get('categories')
-    getCategories(@Query() query: ReportPeriodQueryDto): CategoryReportItemDto[] {
+    getCategories(@Query() query: ReportPeriodQueryDto): Promise<CategoryReportItemDto[]> {
         return this.reportsService.getCategories(query.startDate, query.endDate);
     }
 
     @Get('top-products')
-    getTopProducts(@Query() query: ReportPeriodQueryDto): TopProductReportItemDto[] {
+    getTopProducts(@Query() query: ReportPeriodQueryDto): Promise<TopProductReportItemDto[]> {
         return this.reportsService.getTopProducts(query.startDate, query.endDate);
     }
 }
