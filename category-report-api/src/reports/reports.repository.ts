@@ -5,20 +5,19 @@ import { TopProductReportItemDto } from './dto/top-product-report-item.dto';
 
 @Injectable()
 export class ReportsRepository {
-    constructor(
-        @Inject('DATABASE_POOL') 
-        private readonly pool: Pool
-    ) {}
+  constructor(
+    @Inject('DATABASE_POOL')
+    private readonly pool: Pool,
+  ) {}
 
-    async findCategories(
-        status: string,
-        startDate: string,
-        endDate: string,
-    ): Promise<CategoryReportItemDto[]> {
-
-        // guarda a consulta na variavel result
-        const result = await this.pool.query(
-            `with valid_items as (
+  async findCategories(
+    status: string,
+    startDate: string,
+    endDate: string,
+  ): Promise<CategoryReportItemDto[]> {
+    // guarda a consulta na variavel result
+    const result = await this.pool.query(
+      `with valid_items as (
                 select
                     oi.product_id ,
                     oi.quantity,
@@ -43,27 +42,27 @@ export class ReportsRepository {
             left join valid_items vi on vi.product_id = p.id
             group by c.id
             order by c.id;`,
-            [status, startDate, endDate],
-        );
+      [status, startDate, endDate],
+    );
 
-        // retorno no formato do DTO
-        return result.rows.map((row) => ({
-            category: row.category,
-            revenue_cents: Number(row.revenue_cents),
-            units_sold: Number(row.units_sold),
-            orders_count: Number(row.orders_count),
-            customers_count: Number(row.customers_count),
-            avg_order_revenue_cents: Number(row.avg_order_revenue_cents),
-        }));
-    }
+    // retorno no formato do DTO
+    return result.rows.map((row) => ({
+      category: row.category,
+      revenue_cents: Number(row.revenue_cents),
+      units_sold: Number(row.units_sold),
+      orders_count: Number(row.orders_count),
+      customers_count: Number(row.customers_count),
+      avg_order_revenue_cents: Number(row.avg_order_revenue_cents),
+    }));
+  }
 
-    async findTopProducts(
-        status: string,
-        startDate: string,
-        endDate: string,
-    ): Promise<TopProductReportItemDto[]> {
-        const result = await this.pool.query(
-            `with valid_items as (
+  async findTopProducts(
+    status: string,
+    startDate: string,
+    endDate: string,
+  ): Promise<TopProductReportItemDto[]> {
+    const result = await this.pool.query(
+      `with valid_items as (
                 select
                     oi.product_id ,
                     oi.quantity,
@@ -104,13 +103,13 @@ export class ReportsRepository {
             from ranked_products
             where position <= 3
             order by category_id, position;`,
-            [status, startDate, endDate]
-        )
+      [status, startDate, endDate],
+    );
 
-        return result.rows.map((row) => ({
-            category: row.category,
-            product: row.product,
-            revenue_cents: Number(row.revenue_cents),
-        })); 
-    }
+    return result.rows.map((row) => ({
+      category: row.category,
+      product: row.product,
+      revenue_cents: Number(row.revenue_cents),
+    }));
+  }
 }
