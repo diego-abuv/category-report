@@ -41,8 +41,8 @@ export class ReportsRepository {
             from categories c
             left join products p on c.id = p.category_id
             left join valid_items vi on vi.product_id = p.id
-            group by 
-                c.id;`,
+            group by c.id
+            order by c.id;`,
             [status, startDate, endDate],
         );
 
