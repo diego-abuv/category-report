@@ -1,5 +1,5 @@
 insert into categories (name)
-select category_id, name from (
+select name from (
 	values 
 		('tecnologia'),
 		('beleza'),
