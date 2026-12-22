@@ -6,14 +6,13 @@ import { Pool } from 'pg';
   providers: [databaseProvider],
   exports: [databaseProvider],
 })
-
 export class DatabaseModule implements OnModuleDestroy {
   constructor(
-      @Inject('DATABASE_POOL')
-      private readonly pool: Pool,
-    ) {}
-    
+    @Inject('DATABASE_POOL')
+    private readonly pool: Pool,
+  ) {}
+
   async onModuleDestroy() {
-    await this.pool.end()
+    await this.pool.end();
   }
 }
